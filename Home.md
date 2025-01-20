@@ -2,7 +2,7 @@ Stremio is a free application which lets you stream your favorite shows and movi
 
 The Docker images in this repository have the Stremio server with ffmpeg and web player set up for you, ready to use in a small Alpine image.
 
-There usecases running this docker container : 
+There use cases running this docker container : 
 
 * [Using HTTP](https://github.com/tsaridas/stremio-docker/wiki/Using-Stremio-Server-HTTP)
 * [Using HTTPS Local IP](https://github.com/tsaridas/stremio-docker/wiki/Using-Stremio-Server-with-Private-IP)
