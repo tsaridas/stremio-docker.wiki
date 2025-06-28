@@ -14,4 +14,4 @@ $ docker run -d \
 
 Make sure the certificate file is placed in the same folder that you expose in `/root/.stremio-server`. For example, if your certificate is located at `~/.stremio-server/certificate.pem` on your host machine, it will be accessible inside the container at `/root/.stremio-server/certificate.pem`.
 
-The WebPlayer will be available at `https://your.custom.domain:8080` and the streaming server at `https://your.custom.domain:12470`.
+The WebPlayer will be available at `https://your.custom.domain:8080` and the streaming server at `https://your.custom.domain:8080`. Alternatively you can also pass AUTO_SERVER_URL=1 to the environmental variables of the container to automatically setup the server.
