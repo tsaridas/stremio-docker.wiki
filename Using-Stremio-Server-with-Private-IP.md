@@ -1,23 +1,42 @@
-<pre>
-$ docker run -d \
-  --name=stremio-docker \
-  -e NO_CORS=1 \
-  -e IPADDRESS={{ YOUR PRIVATE IP }} \
-  -v ~/.stremio-server:/root/.stremio-server \
-  -p 8080:8080/tcp \
-  -p 11470:11470/tcp \
-  --restart unless-stopped \
-  tsaridas/stremio-docker:latest
-</pre>
+# Scenario 3: HTTPS with Private IP
 
+This is useful for accessing Stremio via HTTPS on your local network. It generates a certificate for a `*.stremio.rocks` subdomain that resolves to your private IP.
 
-If you set IPADDRESS to your private ip address then the server should still set the certificate to the wildcard *.519b6502d940.stremio.rocks and have the subdomain set as 192-168-1-10 assuming your private is 192.168.1.10. Full domain should look like 192-168-1-10.519b6502d940.stremio.rocks. You can then setup your /etc/hosts in Linux or c:\Windows\System32\Drivers\etc\hosts in windows to point that host to your lan address like :
+1. Set `IPADDRESS` to your server's private LAN IP (e.g., `192.168.1.10`).
+2. The container will generate a certificate for a domain like `192-168-1-10.519b6502d940.stremio.rocks`. Find the exact FQDN from the `.pem` filename in your mounted volume.
+3. Add an entry to your hosts file on your client machine to point the FQDN to your server's private IP.
 
-```bash
-192.168.1.10    192-168-1-10.519b6502d940.stremio.rocks # this is an example. set your own ip and fqnd here.
+   - **Linux/macOS:** `/etc/hosts`
+   - **Windows:** `c:\Windows\System32\Drivers\etc\hosts`
+
+   ```
+   192.168.1.10    192-168-1-10.519b6502d940.stremio.rocks
+   ```
+4. Run the container:
+   ```bash
+   docker run -d \
+     --name=stremio-docker \
+     -e IPADDRESS=192.168.1.10 \
+     -e AUTO_SERVER_URL=1 \
+     -p 8080:8080 \
+     -v ./stremio-data:/root/.stremio-server \
+     tsaridas/stremio-docker:latest
+   ```
+5. Access Stremio at `https://192-168-1-10.519b6502d940.stremio.rocks:8080`.
+
+To find the FQDN that the certificate is pointing to, look at the folder you mounted for a file with a `.pem` extension. The filename is the domain you need to add to your hosts file in case of local IP address.
+
+**Using Docker Compose:**
+```yaml
+services:
+  stremio:
+    image: tsaridas/stremio-docker:latest
+    restart: unless-stopped
+    environment:
+      IPADDRESS: 192.168.1.10  # Replace with your private IP
+      AUTO_SERVER_URL: 1
+    ports:
+      - "8080:8080"
+    volumes:
+      - "./stremio-data:/root/.stremio-server"
 ```
-
-Then you can point your browser to https://192-168-1-10.519b6502d940.stremio.rocks:8080 and setup Streaming server to https://192-168-1-10.519b6502d940.stremio.rocks:8080 .
-
-
-To find the FQDN that the certificate is pointing to, look at the folder you mounted for a file with a `.pem` extension. The filename is the domain you need to add your your hosts in case of local ip address.
